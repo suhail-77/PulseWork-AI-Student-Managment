@@ -1,4 +1,6 @@
 import express from "express";
+import authMiddleware from "../middleware/authMiddleware.js";
+import roleMiddleware from "../middleware/roleMiddleware.js";
 import validateSchema from "../middleware/validateSchema.js";
 import {
   getDonations,
@@ -8,12 +10,24 @@ import {
   deleteDonation,
 } from "../controller/DonationController.js";
 
-const router = express.Router();
+const donationRouter = express.Router();
 
-router.get("/", getDonations);
-router.post("/", validateSchema, addDonation);
-router.get("/:id", getDonation);
-router.put("/:id", validateSchema, updateDonation);
-router.delete("/:id", deleteDonation);
+donationRouter.get("/", authMiddleware, roleMiddleware("admin", "member"), getDonations);
+donationRouter.post(
+  "/",
+  authMiddleware,
+  roleMiddleware("admin", "member"),
+  validateSchema,
+  addDonation
+);
+donationRouter.get("/:id", authMiddleware, roleMiddleware("admin", "member"), getDonation);
+donationRouter.put(
+  "/:id",
+  authMiddleware,
+  roleMiddleware("admin"),
+  validateSchema,
+  updateDonation
+);
+donationRouter.delete("/:id", authMiddleware, roleMiddleware("admin"), deleteDonation);
 
-export default router;
+export default donationRouter;

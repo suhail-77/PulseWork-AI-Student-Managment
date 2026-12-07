@@ -1,6 +1,10 @@
 const errorHandler = (err, req, res, next) => {
   console.error("[Backend Error]", err.message);
 
+  if (err.name === "MulterError") {
+    const message = err.code === "LIMIT_FILE_SIZE" ? "File too large (max 5 MB)" : err.message;
+    return res.status(400).json({ message, success: false });
+  }
   if (err.name === "ValidationError") {
     return res.status(400).json({ message: err.message, success: false });
   }
