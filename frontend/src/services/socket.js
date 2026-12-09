@@ -1,6 +1,9 @@
 import { io } from "socket.io-client";
 
-const socket = io(import.meta.env.VITE_SOCKET_URL, {
+const socketUrl = import.meta.env.VITE_SOCKET_URL
+    || (import.meta.env.PROD ? "https://pulsework-ai-student-managment.onrender.com" : "http://localhost:5000");
+
+const socket = io(socketUrl, {
     withCredentials: true,
     autoConnect: false
 });

@@ -1,8 +1,9 @@
 import axios from "axios";
 
-const baseURL = import.meta.env.VITE_API_URL
-    ? `${import.meta.env.VITE_API_URL}/api/students`
-    : "http://localhost:5000/api/students";
+const apiOrigin = import.meta.env.VITE_API_URL
+    || (import.meta.env.PROD ? "https://pulsework-ai-student-managment.onrender.com" : "http://localhost:5000");
+
+const baseURL = `${apiOrigin}/api/students`;
 
 const API = axios.create({
     baseURL,

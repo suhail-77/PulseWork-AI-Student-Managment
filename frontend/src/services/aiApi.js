@@ -1,9 +1,10 @@
 
 import axios from "axios";
 
-const API_URL = import.meta.env.VITE_API_URL
-    ? `${import.meta.env.VITE_API_URL}/api/ai/ask`
-    : "http://localhost:5000/api/ai/ask";
+const apiOrigin = import.meta.env.VITE_API_URL
+    || (import.meta.env.PROD ? "https://pulsework-ai-student-managment.onrender.com" : "http://localhost:5000");
+
+const API_URL = `${apiOrigin}/api/ai/ask`;
 
 export const askAI = async (question) => {
     try {

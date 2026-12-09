@@ -17,7 +17,11 @@ const server = createServer(app);
 
 const io = new Server(server, {
     cors: {
-        origin: [process.env.CLIENT_URL, "http://localhost:5173"].filter(Boolean),
+        origin: [
+            process.env.CLIENT_URL,
+            "https://pulse-work-ai-student-managment.vercel.app",
+            "http://localhost:5173"
+        ].filter(Boolean),
         credentials: true,
     },
 });
