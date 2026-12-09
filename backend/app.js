@@ -9,7 +9,7 @@ import aiRouter from "./route/aiRouter.js";
 const app = express();
 app.use(
     cors({
-        origin: "http://localhost:5173",
+        origin: [process.env.CLIENT_URL, "http://localhost:5173"].filter(Boolean),
         credentials: true,
     }),
 );
@@ -26,6 +26,13 @@ app.use("/api/students", studentRouter);
 app.get("/api/student", (req, res) => {
     res.json({
         message: "student api",
+    });
+});
+
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "PulseWork AI Student Management API is running"
     });
 });
 
