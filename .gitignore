@@ -1,6 +1,8 @@
-node_modules/
+﻿node_modules/
 dist/
 .env
 .env.*
 *.log
 .DS_Store
+backend/logs/
+backend/uploads/
