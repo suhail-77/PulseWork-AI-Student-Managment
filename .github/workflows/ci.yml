@@ -1,37 +1,38 @@
-name:PULSEWORKS AI CI
+name: PULSEWORKS AI CI
+
 on:
-push:
-branches:
- - main
- pull_request:
- branches:
- -main
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
 
- jobs:
+jobs:
   frontend-build:
-  name:Frontend build
-  runs-on:ubuntu-latest
+    name: Frontend build
+    runs-on: ubuntu-latest
 
-  defaults:
-  run:
-  working-directory:client
+    defaults:
+      run:
+        working-directory: frontend
 
-  steps:
-  -name: Get project code
-  uses:actions/checkout@v4
-   
-  -name:Setup Node.js
-  uses:actions/Setup-node@v4
-  with:
-  node-version:22
-  cache:npm
-  cache-dependency-path:client/package-lock.json
+    steps:
+      - name: Get project code
+        uses: actions/checkout@v4
 
- -name:Install frontend packages
- run:npm ci
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
- -name:Build frontend
- run:npm run build
- env:
- VITE_API_URL:https://pulsework-ai-uign.onrender.com
- VITE_SOCKET_URL:https://pulsework-ai-uign.onrender.com
+      - name: Install frontend packages
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+        env:
+          VITE_API_URL: https://pulsework-ai-uign.onrender.com
+          VITE_SOCKET_URL: https://pulsework-ai-uign.onrender.com
