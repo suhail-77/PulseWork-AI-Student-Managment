@@ -5,6 +5,7 @@ import studentRouter from "./route/studentRouter.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
 import aiRouter from "./route/aiRouter.js";
+import { getDatabaseStatus } from "./config/db.js";
 
 const app = express();
 app.use(
@@ -12,7 +13,9 @@ app.use(
         origin: [
             process.env.CLIENT_URL,
             "https://pulse-work-ai-student-managment.vercel.app",
-            "http://localhost:5173"
+            "http://localhost:5173",
+            "http://localhost:8080",
+            "http://127.0.0.1:8080"
         ].filter(Boolean),
         credentials: true,
     }),
@@ -41,9 +44,21 @@ app.get("/", (req, res) => {
 });
 
 app.get("/health", (req, res) => {
+    const dbStatus = getDatabaseStatus();
+    if (!dbStatus.connected) {
+        return res.status(503).json({
+            success: false,
+            message: "backend is running, waiting for MongoDB Atlas",
+            database: dbStatus.state,
+        });
+    }
+
     res.status(200).json({
         success: true,
-        message: "backend is running"
+        message: "backend is running",
+        database: dbStatus.state,
+        host: dbStatus.host,
+        dbName: dbStatus.dbName,
     });
 });
 
