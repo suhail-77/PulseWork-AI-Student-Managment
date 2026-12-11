@@ -44,6 +44,12 @@ jobs:
 
     needs: frontend-build
 
+    services:
+      mongodb:
+        image: mongo:7
+        ports:
+          - 27017:27017
+
     defaults:
       run:
         working-directory: backend
