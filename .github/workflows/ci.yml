@@ -35,8 +35,8 @@ jobs:
       - name: Build frontend
         run: npm run build
         env:
-          VITE_API_URL: https://pulseworks-ai.onrender.com
-          VITE_SOCKET_URL: https://pulseworks-ai.onrender.com
+          VITE_API_URL: https://pulsework-ai-student-managment.onrender.com
+          VITE_SOCKET_URL: https://pulsework-ai-student-managment.onrender.com
 
   # 2. Backend tests
   backend-test:
